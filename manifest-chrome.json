@@ -1,0 +1,29 @@
+{
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_title": "OTG Pass",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": ["content.js"],
+      "matches": ["https://*/*"]
+    }
+  ],
+  "description": "OTG-based password manager",
+  "name": "OTG Pass",
+  "manifest_version": 3,
+  "options_page": "ui/options.html",
+  "permissions": ["tabs","storage"],
+  "version": "${VERSION}",
+  "update_url": "https://clients2.google.com/service/update2/crx",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAle5PfvYkLDRyJbcaFOXhEHqsweLvDpWi2GRAWWlD8KqIjFpnby5PfXegZB6dF66AoO1f3SgSohAk2zN3+nVWvC4bJywzedHe/YjtxTIgXIdXUHd013nO5KIcn9TI24yFaz0SabfRwII8KmdPFspBQGDFcrQeUuPQKJSF4zSSCh6YBeIf927RQBEqJcZx0dKlfcexjVYT3q9l44v/w5ycid2Ebb5xwi8HN5Pna2YyEtyOE0cexte0YkCUF7zKaswJ0gxhHGJd7rSzS7Ikd5Lsqg743vF3Jy2+rdVTRdWh/3+LkmsrFyQotXnG3uZ/cSuzEto0oQz+WebQIr9plXf2qQIDAQAB"
+}

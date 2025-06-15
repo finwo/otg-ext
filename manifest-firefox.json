@@ -1,0 +1,33 @@
+{
+  "background": {
+    "scripts": ["worker.js"]
+  },
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_title": "OTG Pass",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": ["content.js"],
+      "matches": ["https://*/*"]
+    }
+  ],
+  "description": "OTG-based password manager",
+  "name": "OTG Pass",
+  "manifest_version": 3,
+  "options_page": "ui/options.html",
+  "permissions": ["tabs","storage"],
+  "version": "${VERSION}",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "finwo@pm.me",
+      "strict_min_version": "126.0"
+    }
+  }
+}

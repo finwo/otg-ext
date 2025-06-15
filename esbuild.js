@@ -66,22 +66,20 @@ esbuild
       const nameScript = `${config.outdir}/${name}.js`;
       const hasStyle   = canAccess(nameStyle , fs.constants.R_OK);
       const hasScript  = canAccess(nameScript, fs.constants.R_OK);
+
       fs.writeFileSync(config.outdir + `/${name}.html`, `<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>* { box-sizing: border-box; }</style>
-    ${hasStyle ? `<style type="text/css">${fs.readFileSync(nameStyle, 'utf-8')}</style>` : ''}
+    ${hasStyle ? `<link rel="stylesheet" href="../${name}.css}/>` : ''}
   </head>
   <body>
-    ${hasScript ? `<script type="text/javascript">${fs.readFileSync(nameScript, 'utf-8')}</script>` : ''}
+    ${hasScript ? `<script type="text/javascript" src="../${name}.js"></script>` : ''}
   </body>
 </html>
 `);
-
-      if (hasStyle ) fs.unlinkSync(nameStyle);
-      if (hasScript) fs.unlinkSync(nameScript);
     }
   })
   ;

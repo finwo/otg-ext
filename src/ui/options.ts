@@ -1,1 +1,1 @@
-console.log('hello world');
+document.body.innerText = 'Hello options';

@@ -1,5 +1,14 @@
+const m = require('mithril');
 const secret = "supers3cret";
 const { hex_sha256 } = require('@finwo/digest-sha256');
+
+function getSetting(name: string): Promise<string> {
+  return new Promise(resolve => {
+    chrome.storage.sync.get(name, (data: Record<string, string>) => {
+      resolve(data[name]);
+    });
+  });
+}
 
 // Generates random numbers between 0-255
 function *prng(seed: string): Generator<number> {
@@ -12,10 +21,7 @@ function *prng(seed: string): Generator<number> {
   }
 }
 
-(async () => {
-
-  const display = document.createElement('PRE');
-
+function generateSquare(secret: string): string[][] {
   const numbers = "0123456789";
   const special = "!@#$%^&*()";
   const alphabet = "abcdefghijklmnopqrstuvwxyz";
@@ -83,9 +89,32 @@ function *prng(seed: string): Generator<number> {
     }
   }
 
-  display.innerText = rows
-    .map(row => row.join(' '))
-    .join('\n');
+  return rows;
+}
 
-  document.body.appendChild(display);
+(async () => {
+
+  const state = {
+    secret: await getSetting('secret'),
+    updateSecret() {
+      state.secret = this.value;
+      chrome.storage.sync.set({ secret: state.secret });
+    },
+  };
+
+  const SettingsForm = {
+    view: function() {
+      return (
+        <form>
+          <div class="form-group">
+            <label for="secret">Secret</label>
+            <input id="secret" value={state.secret} onkeyup={state.updateSecret} />
+          </div>
+        </form>
+      );
+
+    }
+  };
+
+  m.mount(document.body, SettingsForm);
 })();

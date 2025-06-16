@@ -6,7 +6,7 @@ default: build/chrome.zip build/firefox.zip
 node_modules: package.json
 	npm i
 
-build/base: $(wildcard src/*.ts) $(wildcard src/**/*.ts) node_modules
+build/base: $(wildcard src/*.ts) $(wildcard src/**/*.ts) $(wildcard src/**/*.tsx) node_modules
 	rm -rf build/base
 	node esbuild.js
 

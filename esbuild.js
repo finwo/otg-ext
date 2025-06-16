@@ -37,12 +37,12 @@ function canAccess(path, mode) {
 }
 
 const plainEntrypoints = pathConvert(glob.sync(['./src/*.ts']));
-const uiEntrypoints    = pathConvert(glob.sync('./src/ui/*.ts'));
+const uiEntrypoints    = pathConvert(glob.sync('./src/ui/*.tsx'));
 
 const config = {
   format: 'cjs',
   target: ['chrome108','firefox109'],
-  mainFields: ['browser','module','main'],
+  mainFields: ['browser','module','main', 'chrome'],
   bundle: true,
   outdir: __dirname + '/build/base',
   entryPoints: [
@@ -50,6 +50,8 @@ const config = {
     Object.values(uiEntrypoints),
   ].flat(),
   minify: false,
+  jsxFactory: 'm',
+  jsxFragment: '"["',
   plugins: [
     // esbuildSvelte({
     //   preprocess: preprocess(),
@@ -57,17 +59,17 @@ const config = {
   ],
 };
 
-esbuild
-  .build(config)
-  .then(() => {
+(async () => {
 
-    for(const name of Object.keys(uiEntrypoints)) {
-      const nameStyle  = `${config.outdir}/${name}.css`;
-      const nameScript = `${config.outdir}/${name}.js`;
-      const hasStyle   = canAccess(nameStyle , fs.constants.R_OK);
-      const hasScript  = canAccess(nameScript, fs.constants.R_OK);
+  await esbuild.build(config);
 
-      fs.writeFileSync(config.outdir + `/${name}.html`, `<!DOCTYPE html>
+  for(const name of Object.keys(uiEntrypoints)) {
+    const nameStyle  = `${config.outdir}/${name}.css`;
+    const nameScript = `${config.outdir}/${name}.js`;
+    const hasStyle   = canAccess(nameStyle , fs.constants.R_OK);
+    const hasScript  = canAccess(nameScript, fs.constants.R_OK);
+
+    fs.writeFileSync(config.outdir + `/${name}.html`, `<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
@@ -81,5 +83,5 @@ esbuild
 </html>
 `);
     }
-  })
-  ;
+
+})();

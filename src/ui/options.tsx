@@ -95,22 +95,34 @@ function generateSquare(secret: string): string[][] {
 (async () => {
 
   const state = {
+    square: '',
     secret: await getSetting('secret'),
     updateSecret() {
       state.secret = this.value;
       chrome.storage.sync.set({ secret: state.secret });
+
+      state.square = generateSquare(state.secret)
+        .map(row => row.join(' '))
+        .join('\n');
     },
   };
+
+  state.square = generateSquare(state.secret)
+    .map(row => row.join(' '))
+    .join('\n');
 
   const SettingsForm = {
     view: function() {
       return (
-        <form>
-          <div class="form-group">
-            <label for="secret">Secret</label>
-            <input id="secret" value={state.secret} onkeyup={state.updateSecret} />
-          </div>
-        </form>
+        <div>
+          <form>
+            <div class="form-group">
+              <label for="secret">Secret</label>
+              <input id="secret" value={state.secret} onkeyup={state.updateSecret} />
+            </div>
+          </form>
+          <pre>{state.square}</pre>
+        </div>
       );
 
     }

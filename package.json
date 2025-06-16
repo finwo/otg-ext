@@ -4,6 +4,7 @@
     "fast-glob": "^3.3.3"
   },
   "dependencies": {
+    "@finwo/digest-sha256": "^1.0.0",
     "@types/mithril": "^2.2.7",
     "mithril": "^2.3.2"
   }

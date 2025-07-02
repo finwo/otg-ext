@@ -10,3 +10,12 @@ export function *prng(seed: string): Generator<number> {
     }
   }
 }
+
+export function prng_32(generator: Generator<number>): number {
+  let output = 0;
+  for(let i=0; i < 4; i++) {
+    output  = output * 256;
+    output += generator.next().value;
+  }
+  return output;
+}

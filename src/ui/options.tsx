@@ -10,12 +10,17 @@ const m = require('mithril');
     secret: {
       value: await getSetting('secret'),
     },
-    updateSecret() {
+    async updateSecret() {
       state.secret.value = this.value;
       chrome.storage.sync.set({ secret: state.secret.value });
-      state.square = generateSquare(state.secret.value)
-        .map(row => row.join(' '))
-        .join('\n');
+
+      await generateSquare(state, m);
+
+      // state.square = (await generateSquare(state.secret.value))
+      //   .map(row => row.join(' '))
+      //   .join('\n');
+
+      // m.redraw();
     },
   };
 
